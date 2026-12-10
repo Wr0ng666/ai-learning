@@ -1,0 +1,527 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LLM × ML × DS | 个人学习教材</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--bg:#f5f6f9;--panel:#fff;--ink:#172331;--muted:#617184;--line:#dde3ea;--accent:#185d9a;--soft:#e7f0fa;--code:#182331;--codeink:#e9f1fa}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.75 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}button{cursor:pointer}header{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line);height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:12px}header strong{font-size:17px;letter-spacing:.02em}header small{color:var(--muted);font-size:12px}header button,.complete,.copy,.nav-toggle{border:1px solid var(--line);background:white;border-radius:7px;padding:7px 12px;color:var(--accent)}.layout{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1500px;margin:auto}aside{position:sticky;top:66px;height:calc(100dvh - 66px);overflow:auto;background:white;border-right:1px solid var(--line);padding:22px 16px}aside h2{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:22px 6px 10px}#search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}nav a{display:grid;grid-template-columns:28px 1fr 18px;gap:8px;align-items:start;color:var(--ink);padding:10px 7px;border-radius:7px;font-size:13px;line-height:1.55;margin:3px 0}nav a:hover,nav a.active{background:var(--soft);text-decoration:none;color:var(--accent)}.daynum{font-variant-numeric:tabular-nums;color:var(--muted)}.tick{color:#17815f}.progressbar{height:7px;border-radius:7px;background:var(--line);overflow:hidden}.progressbar div{background:var(--accent);height:100%;width:0;transition:.2s}.progresslabel{font-size:12px;color:var(--muted);margin:8px 0}main{min-width:0;padding:34px 5vw 80px;max-width:1040px;margin:auto;width:100%}.hero,.lesson{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,42px);margin-bottom:24px;scroll-margin-top:84px}.hero{background:linear-gradient(120deg,#edf5fd,#fff)}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent);margin-bottom:10px}h1{font-size:clamp(24px,3vw,34px);line-height:1.35;margin:0 0 15px}h2{font-size:20px;line-height:1.45;margin:30px 0 10px;border-bottom:1px solid var(--line);padding-bottom:8px}h3{font-size:17px;margin:24px 0 8px}p{margin:12px 0}.lesson-meta{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:24px}.complete.done{background:#e1f3eb;color:#146f50;border-color:#b6dfcf}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.89em;background:#ecf0f4;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}pre{position:relative;overflow:auto;white-space:pre;background:var(--code);color:var(--codeink);border-radius:9px;padding:42px 15px 17px;margin:18px 0;font-size:13px;line-height:1.65}pre code{background:transparent;color:inherit;padding:0;white-space:pre;overflow-wrap:normal}.code-wrap{position:relative}.copy{position:absolute;top:8px;right:8px;background:#263547;color:#edf4ff;border-color:#4c5d6e;font-size:12px;z-index:1}.copy:hover{background:#41566a}.codehilite .k,.codehilite .kn,.codehilite .kd{color:#c2a3ff}.codehilite .s,.codehilite .s1,.codehilite .s2{color:#b4e6ad}.codehilite .c,.codehilite .c1{color:#9cacc0}.codehilite .mi,.codehilite .mf{color:#f4c68e}.codehilite .nb,.codehilite .nf{color:#92c9ff}.experiment{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:10px;background:#f8fafc}.experiment h3{margin:0 0 8px}.experiment label{display:block;margin-top:10px}.experiment input[type=range]{width:100%;accent-color:var(--accent)}.experiment svg{width:100%;height:auto;max-height:260px;display:block;background:white;border-radius:8px}.exp-result{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent);margin:8px 0}.note{font-size:13px;color:var(--muted)}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 0}.hidden{display:none!important}footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}.mobile-only{display:none}body.dark{--bg:#101721;--panel:#182332;--ink:#e7edf5;--muted:#9eb0c5;--line:#344457;--accent:#8ac5ff;--soft:#243c55;--code:#101823;--codeink:#e9f1fa}body.dark header,body.dark aside,body.dark button{background:var(--panel);color:var(--ink)}body.dark .hero,body.dark .experiment{background:var(--panel)}body.dark code{background:#26384a}body.dark pre code{background:transparent}body.dark #search{color:var(--ink)}@media(max-width:850px){.layout{display:block}aside{display:none;position:fixed;top:66px;left:0;width:min(320px,85vw);z-index:4;box-shadow:5px 0 24px #0003}aside.open{display:block}.mobile-only{display:inline-block}main{padding:18px 12px 50px}header{padding:0 12px}header small{display:none}.hero,.lesson{padding:22px 18px}}@media print{header,aside,.copy,.complete{display:none}.layout{display:block}main{padding:0;max-width:none}.lesson{break-before:page;border:0;padding:0}.hero{border:0}.experiment{break-inside:avoid}pre{white-space:pre-wrap;color:black;background:#eee}}
+</style></head><body><header><div><button class="mobile-only" id="menu">目录</button> <strong>LLM × ML × DS</strong> <small>个人学习工作台</small></div><button id="theme">深色模式</button></header><div class="layout"><aside id="sidebar"><input id="search" placeholder="搜索课程、关键词、公式…" aria-label="搜索课程"><h2>学习进度</h2><div class="progressbar"><div id="bar"></div></div><div id="count" class="progresslabel"></div><h2>课程目录 · DAY 01–10</h2><nav><a href="#day-1" data-nav="1"><span class="daynum">01</span><span>Python 基础与第一个预测模型</span><span class="tick"></span></a><a href="#day-2" data-nav="2"><span class="daynum">02</span><span>条件判断、循环与列表</span><span class="tick"></span></a><a href="#day-3" data-nav="3"><span class="daynum">03</span><span>字典、函数进阶与数据处理</span><span class="tick"></span></a><a href="#day-4" data-nav="4"><span class="daynum">04</span><span>NumPy 与向量化计算</span><span class="tick"></span></a><a href="#day-5" data-nav="5"><span class="daynum">05</span><span>线性回归、损失函数与梯度下降</span><span class="tick"></span></a><a href="#day-6" data-nav="6"><span class="daynum">06</span><span>多特征线性回归与矩阵梯度</span><span class="tick"></span></a><a href="#day-7" data-nav="7"><span class="daynum">07</span><span>训练集、验证集、测试集与过拟合</span><span class="tick"></span></a><a href="#day-8" data-nav="8"><span class="daynum">08</span><span>特征标准化、Hessian、条件数与数据泄漏</span><span class="tick"></span></a><a href="#day-9" data-nav="9"><span class="daynum">09</span><span>最小二乘法、正规方程与解析解</span><span class="tick"></span></a><a href="#day-10" data-nav="10"><span class="daynum">10</span><span>Ridge Regression、L2 正则化与病态问题</span><span class="tick"></span></a></nav><h2>下一节</h2><p class="note">Day 11 · Lasso、L1 正则化与稀疏性<br>当前自动推送暂停。</p></aside><main><section class="hero" id="home"><div class="eyebrow">PERSONAL CURRICULUM · 2026.12.10</div><h1>从数学基础到大模型工程</h1><p>适配信息与计算科学背景的循序渐进课程。当前收录 Day 1–10，后续可在同一教材末尾添加章节。</p><p><strong>学习路线：</strong>Python / NumPy → ML 数学与经典算法 → Data Science → PyTorch → Transformer → SFT / LoRA → RAG / 推理优化。</p><p class="note">内容为基于此前课程重新编排的网页版，Day 1–2 根据已有记录重建，Day 2 标记主动跳过；Day 3–10 尚未通过作业验证。公式渲染使用在线 MathJax，离线仍能查看正文、代码、原始公式与交互控件。Python 代码可复制到本地运行；网页内的滑块实验为 JavaScript 实时计算。</p><a href="#day-10">继续上次课程 Day 10 →</a></section><div id="no-results" class="hidden">未找到匹配内容，请尝试其他关键词。</div><article id="day-1" class="lesson" data-day="1"><div class="eyebrow">DAY 01 · Python · 已讲解</div><h1>Python 基础与第一个预测模型</h1><div class="lesson-meta"><button class="complete" data-complete="1">标记已掌握</button><span>课程内容 · 代码 · 练习</span></div><h2>学习目标</h2>
+<p>掌握变量、数据类型、基本运算、函数和输入输出；用一个线性模型完成预测。约 90 分钟。本章依据早期课程记录重建。</p>
+<h2>基础与数学联系</h2>
+<p>变量保存数据：<code>int</code> 为整数，<code>float</code> 为浮点数，<code>str</code> 为字符串，<code>bool</code> 为布尔值。<code>print()</code> 输出，<code>input()</code> 返回字符串，<code>float()</code> 转换为浮点数。函数由 <code>def</code> 定义，<code>return</code> 返回结果。
+线性模型 $\hat y=wx+b$ 中，$x$ 是输入、$w$ 是权重、$b$ 是偏置，$\hat y$ 为预测。</p>
+<pre><code class="language-python">x = 5
+w = 10
+b = 40
+print(w * x + b)  # 90
+
+def predict(x, w, b):
+    return w * x + b
+
+hours = float(input(&quot;Study hours: &quot;))
+print(predict(hours, 10, 40))
+</code></pre>
+<p><code>return</code> 让预测值能够被其他函数使用，区别于仅显示结果的 <code>print()</code>。此时参数仍由人工指定。</p>
+<h2>练习与自测</h2>
+<ol>
+<li>令 a=15、b=6，输出加减乘除结果。</li>
+<li>独立编写 <code>calculate(a,b)</code> 返回乘积。</li>
+<li>当 w=10、b=40、x=8，求预测值。</li>
+<li>用 input 读入学习时间并输出预测。
+自测：<code>input()</code> 的返回类型是什么？<code>return</code> 和 <code>print</code> 有什么区别？
+交付：可运行 Python 脚本；能独立编写预测函数即达标。
+<a href="https://docs.python.org/3/tutorial/">Python 官方教程</a></li>
+</ol>
+</article>
+<article id="day-2" class="lesson" data-day="2"><div class="eyebrow">DAY 02 · Python · 主动跳过</div><h1>条件判断、循环与列表</h1><div class="lesson-meta"><button class="complete" data-complete="2">标记已掌握</button><span>课程内容 · 代码 · 练习</span></div><h2>学习目标</h2>
+<p>掌握 if/elif/else、for、while、range、列表与 MAE。按用户要求主动跳过；这里保留早期课程记录的简明重建，不代表已经通过测试。</p>
+<h2>核心知识</h2>
+<p><code>if</code> 判断条件，<code>for</code> 遍历序列，<code>while</code> 在条件为真时重复；<code>range(1,101)</code> 生成 1 到 100。列表可索引、<code>append()</code> 添加元素、<code>len()</code> 取长度。
+$$\mathrm{MAE}=\frac1n\sum_{i=1}^n |\hat y_i-y_i|$$</p>
+<pre><code class="language-python">actual = [50, 60, 70, 80, 90]
+predicted = [52, 58, 73, 78, 92]
+errors = []
+for i in range(len(actual)):
+    errors.append(abs(predicted[i] - actual[i]))
+mae = sum(errors) / len(errors)
+print(mae)  # 2.2
+</code></pre>
+<p>列表下标从 0 开始；<code>abs</code> 求绝对值。MAE 衡量预测的平均绝对偏差。</p>
+<h2>练习与自测</h2>
+<ol>
+<li>判断输入为正、负或零。2. 用 for 求 1 到 100 的和。3. 对 [65,78,92,55,88] 求平均及及格人数。4. 对真实值 [10,20,30,40]、预测 [12,18,33,37] 求 MAE。
+自测：range 的右端点包含吗？为何不能直接平均带符号误差？
+交付：独立计算 MAE 的程序。<a href="https://docs.python.org/3/tutorial/controlflow.html">Python 流程控制</a></li>
+</ol>
+</article>
+<article id="day-3" class="lesson" data-day="3"><div class="eyebrow">DAY 03 · Python · 模型评测</div><h1>字典、函数进阶与数据处理</h1><div class="lesson-meta"><button class="complete" data-complete="3">标记已掌握</button><span>课程内容 · 代码 · 练习</span></div><h2>目标与前置知识</h2>
+<p>在列表、循环、函数基础上，学会字典、嵌套数据结构、按任务统计模型表现。90–110 分钟。</p>
+<h2>字典与函数</h2>
+<p>字典以 key-value 存储数据，例如 <code>{&quot;model&quot;:&quot;A&quot;, &quot;accuracy&quot;:0.85}</code>。使用 <code>d[&quot;accuracy&quot;]</code> 读取、赋值修改或添加；<code>d.get(&quot;loss&quot;,0)</code> 在键缺失时返回默认值。<code>&quot;accuracy&quot; in d</code> 检查键。函数可返回字典；<code>print</code> 只显示，<code>return</code> 交还值。</p>
+<pre><code class="language-python">record = {&quot;model&quot;: &quot;Model-A&quot;, &quot;task&quot;: &quot;math&quot;, &quot;prediction&quot;: 42, &quot;answer&quot;: 42}
+print(record[&quot;prediction&quot;])
+
+def evaluate(correct, total):
+    return {&quot;correct&quot;: correct, &quot;total&quot;: total, &quot;accuracy&quot;: correct / total}
+print(evaluate(80, 100)[&quot;accuracy&quot;])
+</code></pre>
+<h2>列表字典与 Accuracy</h2>
+<p>一条记录用字典，多条记录用列表。$I(\cdot)$ 是条件成立为 1、否则为 0 的指示函数：
+$$\mathrm{Accuracy}=\frac1N\sum_{i=1}^N I(\hat y_i=y_i).$$</p>
+<pre><code class="language-python">records = [
+    {&quot;task&quot;:&quot;math&quot;, &quot;correct&quot;:True},
+    {&quot;task&quot;:&quot;math&quot;, &quot;correct&quot;:True},
+    {&quot;task&quot;:&quot;math&quot;, &quot;correct&quot;:False},
+    {&quot;task&quot;:&quot;code&quot;, &quot;correct&quot;:False},
+    {&quot;task&quot;:&quot;code&quot;, &quot;correct&quot;:True},
+    {&quot;task&quot;:&quot;code&quot;, &quot;correct&quot;:False}
+]
+def evaluate_by_task(records):
+    stats = {}
+    for record in records:
+        task = record[&quot;task&quot;]
+        if task not in stats:
+            stats[task] = {&quot;correct&quot;:0, &quot;total&quot;:0}
+        stats[task][&quot;total&quot;] += 1
+        if record[&quot;correct&quot;]:
+            stats[task][&quot;correct&quot;] += 1
+    for task in stats:
+        stats[task][&quot;accuracy&quot;] = stats[task][&quot;correct&quot;] / stats[task][&quot;total&quot;]
+    return stats
+
+for task, result in evaluate_by_task(records).items():
+    print(task, result[&quot;accuracy&quot;])
+</code></pre>
+<p>遇到新的任务类型时初始化统计量，每条数据增加 total，正确时增加 correct；<code>items()</code> 遍历键值对。数学任务准确率 2/3，代码任务 1/3。真实 benchmark 还需区分任务指标和样本数量。</p>
+<h2>练习</h2>
+<ol>
+<li>实现 <code>accuracy(predictions, answers)</code>，检查长度与空输入。测试 [1,0,1,1,0] 与 [1,1,1,0,0]，结果 0.6。</li>
+<li>找出上例准确率最低任务。</li>
+<li>实现 compare_models，输入 A、B 各三条记录，A math True/code False/math True，B math False/code True/math True。计算整体和分任务准确率。</li>
+</ol>
+<h2>自测与交付</h2>
+<p><code>d={&quot;a&quot;:10,&quot;b&quot;:20}; d[&quot;a&quot;]+=5</code> 后值？<code>test(x)</code> 返回 <code>2*x</code>，<code>test(5)+3</code>？为何分任务统计？两个类别准确率 90% 和 40% 是否足以计算总体准确率？
+交付：三个函数及结果；能独立编写分组评测程序即达标。
+<a href="https://docs.python.org/3/tutorial/datastructures.html">Python 数据结构</a> · <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">函数定义</a></p>
+</article>
+<article id="day-4" class="lesson" data-day="4"><div class="eyebrow">DAY 04 · NumPy · 数组形状</div><h1>NumPy 与向量化计算</h1><div class="lesson-meta"><button class="complete" data-complete="4">标记已掌握</button><span>课程内容 · 代码 · 练习</span></div><h2>目标与回顾</h2>
+<p>理解 ndarray、shape、ndim、size、axis、广播和矩阵乘法，向量化预测及 MAE/MSE。90–120 分钟。</p>
+<h2>数组与广播</h2>
+<p>Python 列表 <code>[1,2,3]*2</code> 重复序列；NumPy 数组乘 2 逐元素计算。shape <code>(3,)</code> 是一维而 <code>(3,1)</code> 是二维。二维数组的 axis=0 聚合样本（每列统计），axis=1 聚合特征（每行统计）。</p>
+<pre><code class="language-python">import numpy as np
+X = np.array([[2,8],[4,7],[6,6]])
+print(X.shape, X.ndim, X.size)
+print(X.mean(axis=0))  # [4. 7.]
+print(X.mean(axis=1))  # [5. 5.5 6.]
+print(X + np.array([10,20]))
+</code></pre>
+<p>广播从最右维度比较：相等或有一个为 1 才兼容；缺失维度视为 1。<code>(3,2)+(2,)</code> 可广播，<code>(3,2)+(3,)</code> 不可。</p>
+<h2>矩阵乘法与误差</h2>
+<p><code>*</code> 为逐元素乘法，<code>@</code> 为矩阵乘法。对 $X\in\mathbb R^{n\times d}$，$w\in\mathbb R^d$，批量线性预测 $\hat y=Xw+b$。</p>
+<pre><code class="language-python">import numpy as np
+A = np.array([[1,2],[3,4]])
+B = np.array([[5,6],[7,8]])
+print(A * B)  # [[5,12],[21,32]]
+print(A @ B)  # [[19,22],[43,50]]
+X = np.array([[1,2],[2,1],[3,4]])
+w = np.array([2,3])
+b = 5
+y_true = np.array([14,10,22])
+y_pred = X @ w + b
+error = y_pred - y_true
+print(y_pred, error)
+print(np.mean(np.abs(error)), np.mean(error**2))
+</code></pre>
+<p>结果预测 [13,12,23]，误差 [-1,2,1]，MAE=4/3，MSE=2。
+$$\mathrm{MAE}=\frac1n\sum |e_i|,\qquad \mathrm{MSE}=\frac1n\sum e_i^2.$$
+MSE 对大误差更敏感；后续神经网络同样使用批量张量运算。</p>
+<h2>练习、自测与交付</h2>
+<ol>
+<li>A=[[1,2,3],[4,5,6]]：用索引取第一行、第二列，计算行和、列均值。2. X=[[1,2],[3,4],[5,6],[7,8]], w=[2,-1], b=3：批量预测并解释 shape。3. 写 <code>mse(y_true,y_pred)</code>，检查 shape 和非空；[10,20,30,40] 与 [12,18,35,37] 结果 10.5。
+自测：X=(100,20), w=(20,) 输出 shape？[1,2,3] 与 [4,5,6] 的 * 和 @？为什么向量化？误差 [1,1,1] 与 [0,0,3] 的 MAE/MSE？
+交付：三道 NumPy 编程练习。<a href="https://numpy.org/doc/stable/user/absolute_beginners.html">NumPy 入门</a> · <a href="https://numpy.org/doc/stable/user/basics.broadcasting.html">广播</a> · <a href="https://numpy.org/doc/stable/reference/generated/numpy.matmul.html">matmul</a></li>
+</ol>
+</article>
+<article id="day-5" class="lesson" data-day="5"><div class="eyebrow">DAY 05 · ML · 优化</div><h1>线性回归、损失函数与梯度下降</h1><div class="lesson-meta"><button class="complete" data-complete="5">标记已掌握</button><span>课程内容 · 代码 · 练习</span></div><h2>目标</h2>
+<p>从手动指定参数进入自动训练，推导 MSE 梯度、学习率与训练循环。100–120 分钟。</p>
+<h2>损失与梯度</h2>
+<p>数据 x=[1,2,3,4]，y=[3,5,7,9]，真实关系 $y=2x+1$。模型 $\hat y=wx+b$。损失
+$$L(w,b)=\frac1n\sum_{i=1}^n(wx_i+b-y_i)^2.$$
+当 w=1,b=0，预测 [1,2,3,4]，误差 [-2,-3,-4,-5]，MSE=13.5。
+链式法则得到：
+$$\frac{\partial L}{\partial w}=\frac2n\sum_i(\hat y_i-y_i)x_i,\qquad\frac{\partial L}{\partial b}=\frac2n\sum_i(\hat y_i-y_i).$$
+<strong>订正：</strong> 原课程中的权重梯度曾误写为 -37。正确值为 $2(-2-6-12-20)/4=-20$，偏置梯度 -7。学习率 0.01 更新为 w=1.2、b=0.07。
+$$w_{k+1}=w_k-\eta\partial_w L,\qquad b_{k+1}=b_k-\eta\partial_b L.$$
+梯度指向局部最快上升方向，负梯度为下降方向，但步长过大可能发散。</p>
+<div class="experiment" data-exp="fit"></div>
+
+<div class="experiment" data-exp="gd"></div>
+
+<h2>完整训练程序</h2>
+<pre><code class="language-python">import numpy as np
+x = np.array([1,2,3,4], dtype=float)
+y = np.array([3,5,7,9], dtype=float)
+w, b = 0.0, 0.0
+lr, epochs = 0.01, 2000
+for epoch in range(epochs):
+    y_pred = w*x+b
+    error = y_pred-y
+    loss = np.mean(error**2)
+    dw = 2*np.mean(error*x)
+    db = 2*np.mean(error)
+    if epoch % 200 == 0:
+        print(epoch, loss, w, b)
+    w -= lr*dw
+    b -= lr*db
+print(w,b)
+</code></pre>
+<p>Forward → Loss → Gradient → Update。每轮使用全部数据，因此为 Batch GD。LLM 中通常用交叉熵、自动微分和优化器。未来 <code>optimizer.zero_grad()</code> 清除旧梯度，<code>loss.backward()</code> 计算梯度，<code>optimizer.step()</code> 更新参数。</p>
+<h2>练习、自测、交付</h2>
+<ol>
+<li>x=[1,2], y=[3,5], w=1,b=0，手算 MSE、梯度与 lr=0.1 的更新。2. 独立拟合 y=3x+2。3. 比较 lr=.001,.01,.1 的 2000 步最终损失。4. 多特征 X=(100,3) 写出预测和梯度。
+自测：负梯度时参数如何变化？为何 dw 有 x？Batch GD 定义？训练损失下降能否保证泛化？
+交付：训练 notebook、学习率实验及推导。<a href="https://zh.d2l.ai/chapter_linear-regression/linear-regression.html">动手学深度学习：线性回归</a></li>
+</ol>
+</article>
+<article id="day-6" class="lesson" data-day="6"><div class="eyebrow">DAY 06 · ML · 矩阵求导</div><h1>多特征线性回归与矩阵梯度</h1><div class="lesson-meta"><button class="complete" data-complete="6">标记已掌握</button><span>课程内容 · 代码 · 练习</span></div><h2>目标</h2>
+<p>从单个特征到 d 个特征，推导矩阵形式梯度，理解 shape 与转置；约 100–120 分钟。</p>
+<h2>推导与手算</h2>
+<p>$$\hat y=Xw+b\mathbf1,\quad e=\hat y-y,\quad L=\frac1n e^Te.$$
+第 j 个权重的偏导为 $\frac2n\sum_i e_i x_{ij}$，组合得到：
+$$\nabla_w L=\frac2nX^Te,\qquad \partial_bL=\frac2n\sum_i e_i.$$
+$X^T$ 形状 d×n，误差 n 维，梯度恰好 d 维。对 X=[[1,2],[2,1]], w=[1,1], b=0, y=[5,4]，预测 [3,3]，误差 [-2,-1]，MSE=2.5，dw=[-4,-5]，db=-3。lr=.1 时 w=[1.4,1.5]，b=.3。</p>
+<div class="experiment" data-exp="matrix"></div>
+
+<pre><code class="language-python">import numpy as np
+X = np.array([[1,2],[2,1]], dtype=float)
+y = np.array([5,4], dtype=float)
+w = np.array([1,1], dtype=float)
+b = 0.0
+e = X @ w + b - y
+print(np.mean(e**2), 2/X.shape[0]*(X.T @ e), 2*np.mean(e))
+</code></pre>
+<h2>批量训练</h2>
+<pre><code class="language-python">import numpy as np
+rng = np.random.default_rng(42)
+X = rng.normal(size=(100,2))
+true_w = np.array([2.,3.])
+y = X @ true_w + 1
+w = np.zeros(2)
+b = 0.
+n = X.shape[0]
+for epoch in range(500):
+    e = X @ w + b - y
+    loss = np.mean(e**2)
+    dw = 2/n*(X.T @ e)
+    db = 2*np.mean(e)
+    if epoch % 100 == 0:
+        print(epoch, loss)
+    w -= .05*dw
+    b -= .05*db
+print(w,b)
+</code></pre>
+<p>固定随机种子便于复现；无噪声时参数应接近 [2,3] 与 1。训练集学习参数，验证集选择超参数，测试集最终评价。</p>
+<h2>练习与验收</h2>
+<ol>
+<li>X=[[1,0],[0,2]],w=[1,1],b=0,y=[3,5] 手算预测和梯度。2. 独立实现 <code>train_linear_regression(X,y,lr,epochs)</code> 并返回 loss 历史。3. X=(200,5) 写出 w、X.T、e、dw 的形状。4. 加入 <code>rng.normal(0,.5,size=100)</code> 噪声对照。
+自测：X=(50,4) 的预测形状？为何转置？学习率太大怎样？训练损失低是否充分？
+交付：Day6 notebook 及推导。<a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.T.html">NumPy 转置</a> · <a href="https://zh.d2l.ai/chapter_linear-regression/linear-regression.html">D2L 线性回归</a></li>
+</ol>
+</article>
+<article id="day-7" class="lesson" data-day="7"><div class="eyebrow">DAY 07 · ML · 泛化</div><h1>训练集、验证集、测试集与过拟合</h1><div class="lesson-meta"><button class="complete" data-complete="7">标记已掌握</button><span>课程内容 · 代码 · 练习</span></div><h2>目标与回顾</h2>
+<p>分清经验风险和期望风险、参数和超参数，独立划分数据，观察欠拟合与过拟合。110 分钟。
+$$R(\theta)=\mathbb E_{(x,y)\sim P}[\ell(f_\theta(x),y)],\qquad \hat R=\frac1n\sum_i\ell(f_\theta(x_i),y_i).$$
+训练集最小化经验风险，最终目标是泛化。70/15/15 只是示例：训练集更新参数，验证集选学习率、模型复杂度、LoRA rank 或 checkpoint，测试集最终评价。反复使用测试集选择模型会污染评估。
+欠拟合：训练/验证误差均高；过拟合：训练低、验证相对高；泛化差距 $G=L_{val}-L_{train}$，不能仅凭 Gap 评价模型。分布变化也可能造成差距。</p>
+<h2>实验 A：数据划分与训练</h2>
+<pre><code class="language-python">import numpy as np
+rng = np.random.default_rng(42)
+X = rng.normal(size=(1000,2))
+y = X @ np.array([2.,3.]) + 1 + rng.normal(0,.5,size=1000)
+idx = rng.permutation(1000)
+tr, va, te = idx[:700], idx[700:850], idx[850:]
+X_train,y_train = X[tr],y[tr]
+X_val,y_val = X[va],y[va]
+X_test,y_test = X[te],y[te]
+w,b = np.zeros(2),0.
+n = len(y_train)
+for epoch in range(500):
+    e = X_train @ w+b-y_train
+    w -= .05*2/n*(X_train.T @ e)
+    b -= .05*2*np.mean(e)
+    if epoch % 100 == 0:
+        print(epoch, np.mean((X_train @ w+b-y_train)**2),
+              np.mean((X_val @ w+b-y_val)**2))
+print(w,b,np.mean((X_test @ w+b-y_test)**2))
+</code></pre>
+<p>permutation 无重复地打乱索引，X 与 y 使用同一索引保证对应。梯度只用训练集。真实噪声独立且均值零，方差 .25，因此真实预测函数的期望 MSE 为 .25；有限样本误差会波动。</p>
+<h2>实验 B：多项式复杂度</h2>
+<p>对于 n 个互异节点可构造 n−1 次插值多项式，但插值零误差不等于泛化。真实规律 $y=\sin(\pi x)+\varepsilon$。</p>
+<pre><code class="language-python">import numpy as np
+rng = np.random.default_rng(42)
+x_train = np.linspace(-1,1,20)
+y_train = np.sin(np.pi*x_train)+rng.normal(0,.15,20)
+x_val = rng.uniform(-1,1,200)
+y_val = np.sin(np.pi*x_val)+rng.normal(0,.15,200)
+for degree in [1,3,5,10,15,19]:
+    coef = np.polyfit(x_train,y_train,degree)
+    train_mse = np.mean((np.polyval(coef,x_train)-y_train)**2)
+    val_mse = np.mean((np.polyval(coef,x_val)-y_val)**2)
+    print(degree,train_mse,val_mse,val_mse-train_mse)
+</code></pre>
+<p>polyfit 求最小二乘多项式系数、polyval 求值。高次模型可能过拟合；验证误差不保证单调。
+LLM：假设 Step 500/1000/1500/2000/2500 的验证准确率 72/81/86/83/78%，选择 Step 1500，而非训练 loss 最小的模型。司法文本应按文档或案件分组，避免近重复泄漏。</p>
+<h2>练习与验收</h2>
+<ol>
+<li>实现 split_dataset(X,y,train_ratio,val_ratio)，50 条数据按 .6/.2 划分 30/10/10，检查不重叠。2. 记录六个 degree 的 train/val MSE、Gap。3. 固定 degree=10，比较 20/50/100/500 样本。4. LoRA rank=4/8/16/32/64，验证准确率 78/85/89/86/81%，选择并说明是否可宣称测试结果。
+自测：训练 99%、测试 60% 有哪些解释？验证集为何不更新参数？正确模型为何也有噪声误差？反复根据测试集调参会怎样？
+交付：数据划分函数和实验表。精简版：实验 B 与前两题。<a href="https://developers.google.com/machine-learning/crash-course/overfitting">Google ML Crash Course</a> · <a href="https://zh.d2l.ai/chapter_multilayer-perceptrons/underfit-overfit.html">D2L 过拟合</a> · <a href="https://scikit-learn.org/stable/modules/cross_validation.html">scikit-learn 交叉验证</a></li>
+</ol>
+</article>
+<article id="day-8" class="lesson" data-day="8"><div class="eyebrow">DAY 08 · 数值优化 · 预处理</div><h1>特征标准化、Hessian、条件数与数据泄漏</h1><div class="lesson-meta"><button class="complete" data-complete="8">标记已掌握</button><span>课程内容 · 代码 · 练习</span></div><h2>目标</h2>
+<p>理解特征尺度、Z-score 与 Min-Max；推导 Hessian、收敛与条件数，掌握无泄漏预处理。约 115 分钟。</p>
+<h2>标准化</h2>
+<p>$$z=(x-\mu)/\sigma,\quad \mu=\frac1n\sum x_i,\quad \sigma^2=\frac1n\sum(x_i-\mu)^2.$$
+非恒定训练特征标准化后均值 0、方差 1，但不变为标准正态分布。x=[10,20,30] 得约 [-1.225,0,1.225]。Min-Max 为 $(x-x_{min})/(x_{max}-x_{min})$，训练范围通常 [0,1]，新样本可能超界。</p>
+<pre><code class="language-python">import numpy as np
+X = np.array([[20,1000],[30,3000],[40,5000]],dtype=float)
+mu = X.mean(axis=0)
+sigma = X.std(axis=0)
+Z = (X-mu)/sigma
+print(mu,sigma,Z,Z.mean(axis=0),Z.std(axis=0))
+</code></pre>
+<h2>Hessian 与收敛</h2>
+<p>暂忽略偏置：$L=\frac1n\|Xw-y\|^2$。梯度 $\frac2nX^T(Xw-y)$，Hessian $H=\frac2nX^TX$。$v^THv=2\|Xv\|^2/n\ge0$，列满秩时正定。与 Ritz 泛函 $J(U)=\frac12U^TAU-F^TU$ 的 Hessian 类似。
+设最优点 $w^*$，参数误差 $e_k=w_k-w^*$：
+$$e_{k+1}=(I-\eta H)e_k.$$
+正定二次问题固定学习率收敛条件 $0&lt;\eta&lt;2/\lambda_{max}$。条件数 $\kappa=\lambda_{max}/\lambda_{min}$，最优固定步长 $2/(\lambda_{max}+\lambda_{min})$，最坏方向收缩率 $(\kappa-1)/(\kappa+1)$。条件数 10/100/1000 时误差降至 1% 约需 23/231/2303 步。
+令中心化数据 $X_c$，$D=\mathrm{diag}(\sigma_j)$，$Z=X_cD^{-1}$，则 $H_Z=D^{-1}H_cD^{-1}$。标准化改善尺度问题，不消除特征相关或秩不足。</p>
+<h2>实验：Hessian 与训练速度</h2>
+<pre><code class="language-python">import numpy as np
+rng = np.random.default_rng(42)
+x1 = rng.normal(0,1,1000)
+x2 = rng.normal(0,100,1000)
+X = np.column_stack([x1,x2])
+y = 3*x1+.05*x2+2+rng.normal(0,.1,1000)
+Xc = X-X.mean(axis=0)
+Z = Xc/Xc.std(axis=0)
+def train(A,y,epochs=1000):
+    n,d = A.shape
+    H = 2/n*(A.T @ A)
+    lr = 1/np.linalg.eigvalsh(H)[-1]
+    print('eigenvalues',np.linalg.eigvalsh(H),'cond',np.linalg.cond(H),'lr',lr)
+    w,b = np.zeros(d),y.mean()
+    losses = []
+    for epoch in range(epochs):
+        e = A @ w+b-y
+        losses.append(np.mean(e**2))
+        w -= lr*2/n*(A.T @ e)
+        b -= lr*2*np.mean(e)
+    return w,b,losses
+w1,b1,loss1 = train(Xc,y)
+w2,b2,loss2 = train(Z,y)
+for k in [0,9,99,499,999]:
+    print(k,loss1[k],loss2[k])
+</code></pre>
+<p><code>eigvalsh</code> 求对称矩阵特征值，<code>cond</code> 求条件数，学习率依据各自 Hessian 选择；中心化且 b 初始化为均值使偏置梯度理论上为零。原始条件数可能约 10⁴，标准化后近 1。
+标准化权重 a,c 转回原空间：$w_j=a_j/\sigma_j$, $b=c-\mu^Tw$。无正则时模型表达空间不变。</p>
+<h2>无数据泄漏</h2>
+<p>先划分，再仅训练集 fit 均值标准差，所有集合 transform 使用同一参数。独立给测试集重新 fit 错误。常量特征标准差置 1 以避免除零。</p>
+<pre><code class="language-python">import numpy as np
+rng = np.random.default_rng(42)
+X = rng.normal(size=(1000,3))
+idx = rng.permutation(len(X))
+X_train,X_val,X_test = X[idx[:700]],X[idx[700:850]],X[idx[850:]]
+mu = X_train.mean(axis=0)
+sigma = X_train.std(axis=0)
+sigma = np.where(sigma==0,1,sigma)
+X_train_s = (X_train-mu)/sigma
+X_val_s = (X_val-mu)/sigma
+X_test_s = (X_test-mu)/sigma
+print(X_train_s.mean(axis=0),X_val_s.mean(axis=0),X_test_s.mean(axis=0))
+</code></pre>
+<p>神经网络中的 LayerNorm、RMSNorm 不等同于输入标准化。LayerNorm 对指定激活维度中心化并缩放；RMSNorm 使用均方根缩放。数值稳定性和尺度是共同主题。</p>
+<h2>练习与自测</h2>
+<ol>
+<li>X=[[1,100],[2,200],[3,300]] 手算标准化并判断秩。2. 写 fit_scaler 与 transform，处理零标准差，测试 [4,400],[5,500]。3. 第二特征标准差 1/10/100/1000 比较条件数。4. 证明 $\kappa_2(X^TX)=\kappa_2(X)^2$（列满秩）。
+自测：是否标准正态？H 最大/最小特征值 1000/1 的条件数和学习率上界？为什么不能用测试集均值？x2=100x1 是否能通过标准化满秩？
+交付：标准化函数、条件数及训练速度实验。<a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html">StandardScaler</a> · <a href="https://scikit-learn.org/stable/common_pitfalls.html">Common pitfalls</a> · <a href="https://web.stanford.edu/~boyd/cvxbook/">Convex Optimization</a></li>
+</ol>
+</article>
+<article id="day-9" class="lesson" data-day="9"><div class="eyebrow">DAY 09 · 数值代数 · OLS</div><h1>最小二乘法、正规方程与解析解</h1><div class="lesson-meta"><button class="complete" data-complete="9">标记已掌握</button><span>课程内容 · 代码 · 练习</span></div><h2>目标与回顾</h2>
+<p>推导正规方程、正交投影、QR、SVD 与伪逆，比较梯度下降与直接解。约 115 分钟。</p>
+<h2>解析解与几何意义</h2>
+<p>对超定系统 Xw≈y，最小化 $J=\|Xw-y\|^2$；偏置可通过增广全 1 列并入参数。展开二次型得 $\nabla J=2X^T(Xw-y)$，因此
+$$X^TXw=X^Ty,\qquad w^*=(X^TX)^{-1}X^Ty$$
+后式要求 X 列满秩。Hessian 半正定，满秩时严格凸且唯一。与有限元 Ritz 能量的驻点方程结构类似。
+手算：数据 (1,2),(2,3),(3,5)，X=[[1,1],[2,1],[3,1]]。$X^TX=[[14,6],[6,3]]$，$X^Ty=[23,10]^T$，解 w=1.5,b=1/3。残差 $r=y-Xw=[1/6,-1/3,1/6]^T$，MSE=1/18，且 $X^Tr=0$。
+预测为 y 在列空间的正交投影。$P=X(X^TX)^{-1}X^T$ 满足 $P^T=P,P^2=P$。不要在大问题中显式构造 P 或逆矩阵。</p>
+<h2>QR、SVD 与稳定性</h2>
+<p>SVD $X=U\Sigma V^T$，列满秩时 $\kappa_2(X^TX)=\kappa_2(X)^2$，正规方程可能显著放大数值病态。薄 QR $X=QR$、$Q^TQ=I$，满列秩时求 $Rw=Q^Ty$，避免构造 Gram 矩阵。秩不足时伪逆 $X^+=V\Sigma^+U^T$，给出最小范数最小二乘解。X=[[1,2],[2,4],[3,6]], y=[3,6,9] 最小范数解 [0.6,1.2]。</p>
+<pre><code class="language-python">import numpy as np
+X = np.array([[1,1],[2,1],[3,1]],dtype=float)
+y = np.array([2,3,5],dtype=float)
+w = np.linalg.solve(X.T @ X,X.T @ y)
+Q,R = np.linalg.qr(X,mode='reduced')
+w_qr = np.linalg.solve(R,Q.T @ y)
+w_ls, rss, rank, s = np.linalg.lstsq(X,y,rcond=None)
+r = y-X @ w
+print(w,w_qr,w_ls,r,np.mean(r**2),X.T @ r)
+print(rss,rank,s)
+X_rank1 = np.array([[1,2],[2,4],[3,6]])
+print(np.linalg.pinv(X_rank1) @ np.array([3,6,9]))
+</code></pre>
+<p><code>solve</code> 求解非奇异方阵方程而非显式求逆；<code>lstsq</code> 返回参数、残差平方和（可能为空）、数值秩、奇异值。<code>pinv</code> 求伪逆，浮点实现采用容差。</p>
+<h2>实验：四种方法</h2>
+<pre><code class="language-python">import numpy as np
+rng = np.random.default_rng(42)
+X = rng.normal(size=(1000,3))
+y = X @ np.array([2.,-3.,1.5])+rng.normal(0,.1,1000)
+n,d = X.shape
+w_normal = np.linalg.solve(X.T @ X,X.T @ y)
+Q,R = np.linalg.qr(X,mode='reduced')
+w_qr = np.linalg.solve(R,Q.T @ y)
+w_ls = np.linalg.lstsq(X,y,rcond=None)[0]
+w_gd = np.zeros(d)
+for epoch in range(1000):
+    w_gd -= .05*2/n*(X.T @ (X @ w_gd-y))
+for w in [w_normal,w_qr,w_ls,w_gd]:
+    print(w,np.mean((X @ w-y)**2))
+</code></pre>
+<p>稠密 n≥d 时正规方程约 O(nd²+d³)，薄 QR O(nd²)，批量 GD O(Tnd)。大模型是非线性、高维优化，无普遍解析解；7B 参数的完整 FP32 Hessian 约 196 EB。</p>
+<h2>病态矩阵对照</h2>
+<pre><code class="language-python">import numpy as np
+rng = np.random.default_rng(42)
+x1,z = rng.normal(size=100),rng.normal(size=100)
+true_w = np.array([2.,3.])
+for eps in [1e-2,1e-4,1e-6,1e-8]:
+    X = np.column_stack([x1,x1+eps*z])
+    y = X @ true_w
+    print(eps,np.linalg.cond(X),np.linalg.cond(X.T @ X))
+    try:
+        w = np.linalg.solve(X.T @ X,X.T @ y)
+        print('normal',w,np.linalg.norm(w-true_w))
+    except np.linalg.LinAlgError:
+        print('normal equation failed')
+    Q,R = np.linalg.qr(X,mode='reduced')
+    w_qr = np.linalg.solve(R,Q.T @ y)
+    w_ls = np.linalg.lstsq(X,y,rcond=None)[0]
+    print('QR',w_qr,'lstsq',w_ls,np.linalg.norm(w_ls-true_w))
+</code></pre>
+<p>try/except 捕获数值求解异常。QR 和 lstsq 通常更稳定，但无法消除数据本身病态。预测误差小不代表参数误差小。</p>
+<h2>练习、自测与验收</h2>
+<ol>
+<li>(1,1),(2,2),(3,4) 手算拟合、MSE 与残差正交。2. 独立实现支持 normal/qr/lstsq 的 fit_linear_regression，返回权重及偏置。3. 记录四种 eps 的条件数、参数误差并加入微小噪声。4. 证明 P 对称、幂等与勾股分解。
+自测：全局最优与唯一性条件？cond(X)=10⁵ 时 Gram 条件数？秩不足时伪逆选择？为何 LLM 多用梯度法？
+交付：独立求解函数与病态实验。<a href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html">NumPy lstsq</a> · <a href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.qr.html">QR</a> · <a href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.pinv.html">pinv</a> · <a href="https://web.stanford.edu/~boyd/vmls/">Stanford VMLS</a></li>
+</ol>
+</article>
+<article id="day-10" class="lesson" data-day="10"><div class="eyebrow">DAY 10 · ML · 正则化</div><h1>Ridge Regression、L2 正则化与病态问题</h1><div class="lesson-meta"><button class="complete" data-complete="10">标记已掌握</button><span>课程内容 · 代码 · 练习</span></div><h2>目标与前置回顾</h2>
+<p>推导岭回归解析解和梯度；从谱、统计与优化解释正则化。约 115 分钟。OLS 在相关特征上不稳定，也可能过拟合。</p>
+<h2>正则化直觉</h2>
+<p>x2≈x1，权重 [2,3]、[100,-95]、[1000,-995] 在两特征相同时均预测 5x。若 x1=1,x2=1.01，预测分别为 5.03、4.05、-4.95。$|w^T\Delta x|\le\|w\|\|\Delta x\|$，小权重限制敏感性。
+$$J_\lambda(w)=\|Xw-y\|_2^2+\lambda\|w\|_2^2,$$
+$$\nabla J_\lambda=2X^T(Xw-y)+2\lambda w,$$
+$$w_\lambda=(X^TX+\lambda I)^{-1}X^Ty.$$
+对任意非零 v，$v^T(X^TX+\lambda I)v=\|Xv\|^2+\lambda\|v\|^2&gt;0$（λ&gt;0），故正定且唯一。常见做法是不惩罚偏置：增广设计矩阵，$D=\mathrm{diag}(1,\ldots,1,0)$，求 $(\widetilde X^T\widetilde X+\lambda D)\theta=\widetilde X^Ty$。</p>
+<h2>谱与滤波</h2>
+<p>特征值平移 $\mu_i\mapsto\mu_i+\lambda$，条件数 $\kappa=(\mu_{max}+\lambda)/(\mu_{min}+\lambda)$。例如 diag(.001,100)，原条件数 100000；λ=1 时约 100.9，λ=100 时约 2。</p>
+<div class="experiment" data-exp="ridge"></div>
+
+<p>SVD：$w_{OLS}=\sum_i(u_i^Ty)v_i/\sigma_i$，小奇异值放大噪声；$w_\lambda=\sum_i\frac{\sigma_i}{\sigma_i^2+\lambda}(u_i^Ty)v_i$。滤波因子 $f_i=\sigma_i^2/(\sigma_i^2+\lambda)$。λ=.1，σ=10/1/.1/.01/.001 时 Ridge 放大系数约 .0999/.9091/.9091/.0999/.0100，而 OLS .1/1/10/100/1000。</p>
+<pre><code class="language-python">import numpy as np
+sigma = np.array([10,1,.1,.01,.001])
+lam = .1
+print(1/sigma)
+print(sigma/(sigma**2+lam))
+print(sigma**2/(sigma**2+lam))
+</code></pre>
+<h2>偏差与方差</h2>
+<p>独立零均值新噪声下，期望预测 MSE = Bias² + Variance + 不可约误差。固定 X 且 $y=Xw_{true}+\varepsilon$、噪声均值 0：
+$$\operatorname{Bias}(w_\lambda)=-\lambda(X^TX+\lambda I)^{-1}w_{true}.$$
+岭回归增加偏差但可降低方差；λ 需要验证集选择，不保证预测一定更好。</p>
+<h2>实验 A：相关特征</h2>
+<pre><code class="language-python">import numpy as np
+rng = np.random.default_rng(42)
+x1 = rng.normal(size=100)
+x2 = x1+.001*rng.normal(size=100)
+X = np.column_stack([x1,x2])
+y = X @ np.array([2.,3.])+rng.normal(0,.1,100)
+w_ols = np.linalg.lstsq(X,y,rcond=None)[0]
+w_ridge = np.linalg.solve(X.T @ X+.1*np.eye(2),X.T @ y)
+for w in [w_ols,w_ridge]:
+    print(w,np.linalg.norm(w),np.mean((X @ w-y)**2))
+</code></pre>
+<p>参数可能被压缩到近似均分真实权重，不代表分别精确识别。</p>
+<h2>实验 B：无惩罚偏置与验证选参</h2>
+<pre><code class="language-python">import numpy as np
+rng = np.random.default_rng(42)
+X = rng.normal(size=(300,80))
+true_w = np.zeros(80)
+true_w[:5] = [3,-2,1.5,2,-1]
+y = X @ true_w+2+rng.normal(0,2,300)
+idx = rng.permutation(300)
+tr,va,te = idx[:100],idx[100:200],idx[200:]
+Xtr,Xva,Xte = X[tr],X[va],X[te]
+ytr,yva,yte = y[tr],y[va],y[te]
+mu,sigma = Xtr.mean(axis=0),Xtr.std(axis=0)
+sigma = np.where(sigma==0,1,sigma)
+Xtr,Xva,Xte = (Xtr-mu)/sigma,(Xva-mu)/sigma,(Xte-mu)/sigma
+
+def fit_ridge(X,y,lam):
+    n,d = X.shape
+    A = np.column_stack([X,np.ones(n)])
+    D = np.eye(d+1)
+    D[-1,-1] = 0
+    if lam==0:
+        theta = np.linalg.lstsq(A,y,rcond=None)[0]
+    else:
+        theta = np.linalg.solve(A.T @ A+lam*D,A.T @ y)
+    return theta[:-1],theta[-1]
+
+def mse(X,y,w,b):
+    return np.mean((X @ w+b-y)**2)
+
+best_loss = float('inf')
+for lam in [0,.01,.1,1,10,30,100,1000]:
+    w,b = fit_ridge(Xtr,ytr,lam)
+    val = mse(Xva,yva,w,b)
+    print(lam,mse(Xtr,ytr,w,b),val,np.linalg.norm(w))
+    if val&lt;best_loss:
+        best_loss,best_lam,best_w,best_b = val,lam,w,b
+print(best_lam,best_loss,mse(Xte,yte,best_w,best_b))
+</code></pre>
+<p><code>np.eye</code> 创建单位矩阵，最后一个对角线置 0；λ=0 时使用 lstsq 处理秩不足；验证集选参后只做一次测试。观察训练误差、验证误差、权重范数的平衡。</p>
+<h2>实验 C：梯度下降与解析解</h2>
+<p>对于平均损失 $L=\|Xw-y\|^2/n+\alpha\|w\|^2$，与 RSS 形式等价需 $\lambda=n\alpha$。梯度 $2X^T(Xw-y)/n+2\alpha w$。</p>
+<pre><code class="language-python">import numpy as np
+rng = np.random.default_rng(42)
+X = rng.normal(size=(200,3))
+y = X @ np.array([2.,3.,-1.])+rng.normal(0,.1,200)
+n,d = X.shape
+alpha,lr = .1,.05
+w = np.zeros(d)
+for epoch in range(1000):
+    e = X @ w-y
+    w -= lr*(2/n*(X.T @ e)+2*alpha*w)
+w_exact = np.linalg.solve(X.T @ X+n*alpha*np.eye(d),X.T @ y)
+print(w,w_exact,np.linalg.norm(w-w_exact))
+</code></pre>
+<p>普通 SGD 中加入 $\gamma\|w\|^2/2$ 等价于更新时 $(1-\eta\gamma)w$ 的权重衰减；Adam 中一般不等价，AdamW 解耦权重衰减。Tikhonov 逆问题 $\min_u\|Au-y\|^2+\lambda\|Lu\|^2$ 得 $(A^TA+\lambda L^TL)u=A^Ty$；L=I 即岭回归，可用于 PDE 逆问题、POD 算子推断等。</p>
+<h2>练习与自测</h2>
+<ol>
+<li>X=[[1,1],[2,2]], y=[3,6], λ=1 手算岭回归。2. 独立实现带偏置 ridge_regression，λ=0 处理秩不足。3. 填写八个 λ 的 train/val MSE 与参数范数。4. 证明 $\max_{\sigma\ge0}\sigma/(\sigma^2+\lambda)=1/(2\sqrt\lambda)$。
+自测：为何秩不足也唯一？最大/最小特征值 1000/.01 加 λ=1 后条件数？为何有偏也可能测试误差更低？λ 与 α 的关系？
+交付：岭回归函数、选参实验、解析与迭代解验证。<a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html">Ridge</a> · <a href="https://zh.d2l.ai/chapter_multilayer-perceptrons/weight-decay.html">D2L 权重衰减</a> · <a href="https://arxiv.org/abs/1711.05101">AdamW</a> · <a href="https://web.stanford.edu/~boyd/vmls/">VMLS</a></li>
+</ol>
+</article><footer>课程教材 · 单页可维护版本 · 进度保存于当前浏览器</footer></main></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}}; const save=(key,v)=>{try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}};
+let done=load('llm-course-completed-v1',[]);if(!Array.isArray(done))done=[];
+function update(){let total=$$('.lesson').length;let valid=done.filter(d=>document.querySelector('[data-day="'+d+'"]'));$('#bar').style.width=(valid.length/total*100)+'%';$('#count').textContent=valid.length+' / '+total+' 节标记已掌握（自主记录）';$$('[data-complete]').forEach(b=>{let yes=done.includes(+b.dataset.complete);b.textContent=yes?'✓ 已掌握 · 取消':'标记已掌握';b.classList.toggle('done',yes)});$$('[data-nav]').forEach(a=>a.querySelector('.tick').textContent=done.includes(+a.dataset.nav)?'✓':'')}
+$$('[data-complete]').forEach(b=>b.addEventListener('click',()=>{let d=+b.dataset.complete;done=done.includes(d)?done.filter(x=>x!==d):[...done,d];save('llm-course-completed-v1',done);update()}));update();
+$('#search').addEventListener('input',e=>{let q=e.target.value.trim().toLowerCase(),n=0;$$('.lesson').forEach(a=>{let ok=a.textContent.toLowerCase().includes(q);a.classList.toggle('hidden',!ok);document.querySelector('[data-nav="'+a.dataset.day+'"]').classList.toggle('hidden',!ok);n+=ok});$('#no-results').classList.toggle('hidden',n>0);$('#home').classList.toggle('hidden',!!q)});
+const select=()=>{$$('[data-nav]').forEach(a=>a.classList.toggle('active',a.hash===location.hash))};window.addEventListener('hashchange',select);select();$('#menu').onclick=()=>$('#sidebar').classList.toggle('open');$$('nav a').forEach(a=>a.onclick=()=>$('#sidebar').classList.remove('open'));
+function theme(d){document.body.classList.toggle('dark',d);$('#theme').textContent=d?'浅色模式':'深色模式';save('llm-course-dark',d)}theme(load('llm-course-dark',false));$('#theme').onclick=()=>theme(!document.body.classList.contains('dark'));
+$$('pre').forEach(pre=>{const wrap=document.createElement('div');wrap.className='code-wrap';pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);const btn=document.createElement('button');btn.className='copy';btn.textContent='复制 Python';wrap.appendChild(btn);btn.onclick=async()=>{let text=pre.textContent;try{await navigator.clipboard.writeText(text)}catch(e){let t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}btn.textContent='已复制';setTimeout(()=>btn.textContent='复制 Python',1200)}});
+function plot(el,ys,points=[],line=[]){let max=Math.max(1,...ys,...points.map(p=>p[1]),...line.map(p=>p[1])),min=Math.min(0,...ys,...points.map(p=>p[1]),...line.map(p=>p[1]));let h=180,w=560, pad=28;let x=(i,n)=>pad+(w-2*pad)*i/Math.max(1,n-1),y=v=>h-pad-(h-2*pad)*(v-min)/(max-min||1);let out='<svg viewBox="0 0 560 180" role="img" aria-label="实时计算图"><path d="M28 15 V152 H535" stroke="#a8b9ca" fill="none"/>';if(ys.length)out+='<polyline fill="none" stroke="#176cb0" stroke-width="3" points="'+ys.map((v,i)=>x(i,ys.length)+','+y(v)).join(' ')+'"/>';if(line.length)out+='<polyline fill="none" stroke="#176cb0" stroke-width="3" points="'+line.map((p,i)=>x(i,line.length)+','+y(p[1])).join(' ')+'"/>';points.forEach((p,i)=>out+='<circle cx="'+x(i,points.length)+'" cy="'+y(p[1])+'" r="5" fill="#169368"/>');el.innerHTML=out+'</svg>'}
+$$('.experiment').forEach(el=>{const kind=el.dataset.exp;if(kind==='fit'){el.innerHTML='<h3>实验 · 调整线性模型</h3><label>w <output>0</output><input type="range" min="0" max="3" step=".1" value="0"></label><label>b <output>0</output><input type="range" min="0" max="3" step=".1" value="0"></label><div class="chart"></div><div class="exp-result"></div><p class="note">绿点是真实值，蓝线是预测。</p>';let inputs=el.querySelectorAll('input');let run=()=>{let w=+inputs[0].value,b=+inputs[1].value,ys=[1,2,3,4].map(x=>w*x+b),target=[3,5,7,9];el.querySelectorAll('output').forEach((o,i)=>o.textContent=inputs[i].value);plot(el.querySelector('.chart'),[],target.map((y,i)=>[i,y]),ys.map((y,i)=>[i,y]));el.querySelector('.exp-result').textContent='MSE = '+(ys.reduce((s,y,i)=>s+(y-target[i])**2,0)/4).toFixed(4)};inputs.forEach(i=>i.oninput=run);run()}else if(kind==='gd'){el.innerHTML='<h3>实验 · 学习率与梯度下降</h3><label>η <output></output><input type="range" min=".01" max="1.2" step=".01" value=".1"></label><div class="chart"></div><div class="exp-result"></div><p class="note">对 f(w)=(w−2)² 从 w=0 更新 12 次。η=0.5 一步收敛，η≥1 不收敛。</p>';let input=el.querySelector('input');let run=()=>{let eta=+input.value,w=0,loss=[4];for(let i=0;i<12;i++){w-=eta*2*(w-2);loss.push((w-2)**2)}el.querySelector('output').textContent=eta.toFixed(2);plot(el.querySelector('.chart'),loss);el.querySelector('.exp-result').textContent='第 12 步 loss = '+loss[12].toPrecision(6)+'；w = '+w.toFixed(4)};input.oninput=run;run()}else if(kind==='matrix'){el.innerHTML='<h3>实验 · 矩阵梯度一步更新</h3><label>η <output></output><input type="range" min="0" max=".5" step=".01" value=".1"></label><div class="exp-result"></div><p class="note">初始 MSE=2.5；改变学习率，观察过大步长是否反而增大损失。</p>';let input=el.querySelector('input');let run=()=>{let a=+input.value,w1=1+4*a,w2=1+5*a,b=3*a,m=((w1+2*w2+b-5)**2+(2*w1+w2+b-4)**2)/2;el.querySelector('output').textContent=a.toFixed(2);el.querySelector('.exp-result').textContent=`w = [${w1.toFixed(2)}, ${w2.toFixed(2)}]；b = ${b.toFixed(2)}；MSE = ${m.toFixed(4)}`};input.oninput=run;run()}else if(kind==='ridge'){el.innerHTML='<h3>实验 · 正则化与条件数</h3><label>log₁₀ λ <output></output><input type="range" min="-4" max="3" step=".1" value="0"></label><div class="exp-result"></div><p class="note">A=diag(0.001,100)。λ 增大时条件数下降，但不保证预测更好。</p>';let input=el.querySelector('input');let run=()=>{let a=10**(+input.value);el.querySelector('output').textContent=(+input.value).toFixed(1);el.querySelector('.exp-result').textContent=`λ = ${a.toPrecision(4)}；κ = ${((100+a)/(.001+a)).toPrecision(6)}`};input.oninput=run;run()}});
+</script></body></html>
